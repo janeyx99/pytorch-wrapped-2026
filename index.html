@@ -348,7 +348,7 @@ a{color:inherit}
           </span>
           <span class="wr">Wrapped</span>
         </h1>
-        <p class="lede"><strong>Your year around the PyTorch bonfire.</strong> See what you shipped, what your reviews helped ship, and your ecosystem archetype.</p>
+        <p class="lede"><strong>Your year around the PyTorch bonfire.</strong> See what you shipped, what you helped ship with reviews and issue contributions, and your ecosystem archetype.</p>
 
         <form class="ask" id="ask" novalidate>
           <div class="handle-picker">
@@ -1075,8 +1075,9 @@ a{color:inherit}
     function drawAgeRings(g, w, h, t) {
       // Soft atmospheric antique hourglass tucked cleanly behind the Contributor Age copy
       var isLand = fmt === 'landscape';
+      var isSq = fmt === 'square';
       var cx = isLand ? w * 0.76 : w * 0.50;
-      var cy = isLand ? h * 0.48 : h * 0.21;
+      var cy = isLand ? h * 0.48 : (isSq ? h * 0.30 : h * 0.28);
       var H = Math.min(w, h) * (isLand ? 0.50 : 0.30);
       var halfH = H * 0.5;
       var Wb = H * 0.38; // bulb half-width
