@@ -458,7 +458,7 @@ a{color:inherit}
   </div>
 </div>
 
-<script id="embedded-community" type="application/json">{"year":2026,"through":"2026-12-16T00:00:00Z","opened":58371,"landed":36367,"releases":81,"totalContributors":2434,"repos":[{"id":"pytorch/pytorch","key":"pytorch","label":"PyTorch","short":"Core","category":"Core Framework","stars":106044,"opened":30061,"landed":15936,"stableReleases":8,"latestRelease":"v2.15.0","usesLabelMerged":true},{"id":"pytorch/executorch","key":"executorch","label":"ExecuTorch","short":"ExecuTorch","category":"On-Device & Edge","stars":5229,"opened":9509,"landed":7148,"stableReleases":8,"latestRelease":"v1.6.0","usesLabelMerged":false},{"id":"pytorch/helion","key":"helion","label":"Helion","short":"Helion","category":"Kernel DSL","stars":1018,"opened":4083,"landed":3083,"stableReleases":16,"latestRelease":"v1.6.3","usesLabelMerged":false},{"id":"pytorch/torchtitan","key":"torchtitan","label":"TorchTitan","short":"TorchTitan","category":"LLM Pretraining","stars":6090,"opened":3966,"landed":2154,"stableReleases":2,"latestRelease":"v0.4.0","usesLabelMerged":false},{"id":"meta-pytorch/monarch","key":"monarch","label":"Monarch","short":"Monarch","category":"Single Controller","stars":1093,"opened":3128,"landed":2384,"stableReleases":8,"latestRelease":"v0.8.1","usesLabelMerged":true},{"id":"pytorch/tensordict","key":"tensordict","label":"TensorDict","short":"TensorDict","category":"Tensor Containers","stars":1049,"opened":1488,"landed":1372,"stableReleases":19,"latestRelease":"v0.15.7","usesLabelMerged":false},{"id":"pytorch/test-infra","key":"test-infra","label":"Test Infra","short":"Test Infra","category":"CI & HUD","stars":127,"opened":1696,"landed":1282,"stableReleases":0,"latestRelease":null,"usesLabelMerged":false},{"id":"pytorch/FBGEMM","key":"fbgemm","label":"FBGEMM","short":"FBGEMM","category":"GPU/CPU Kernels","stars":1608,"opened":1724,"landed":1253,"stableReleases":7,"latestRelease":"v1.10.0","usesLabelMerged":true},{"id":"pytorch/rl","key":"rl","label":"TorchRL","short":"TorchRL","category":"Reinforcement Learning","stars":3661,"opened":1325,"landed":1020,"stableReleases":10,"latestRelease":"v0.15.0","usesLabelMerged":false},{"id":"pytorch/ao","key":"ao","label":"torchao","short":"torchao","category":"Quantization & Sparsity","stars":3049,"opened":1391,"landed":735,"stableReleases":3,"latestRelease":"v0.18.0","usesLabelMerged":false}]}</script>
+<script id="embedded-community" type="application/json">{"year":2026,"through":"2026-12-16T00:00:00Z","opened":58371,"landed":36367,"releases":81,"totalContributors":2434,"repos":[{"id":"pytorch/pytorch","key":"pytorch","label":"PyTorch","short":"Core","category":"Core Framework","stars":106045,"opened":30061,"landed":15936,"stableReleases":8,"latestRelease":"v2.15.0","usesLabelMerged":true},{"id":"pytorch/executorch","key":"executorch","label":"ExecuTorch","short":"ExecuTorch","category":"On-Device & Edge","stars":5229,"opened":9509,"landed":7148,"stableReleases":8,"latestRelease":"v1.6.0","usesLabelMerged":false},{"id":"pytorch/helion","key":"helion","label":"Helion","short":"Helion","category":"Kernel DSL","stars":1018,"opened":4083,"landed":3083,"stableReleases":16,"latestRelease":"v1.6.3","usesLabelMerged":false},{"id":"pytorch/torchtitan","key":"torchtitan","label":"TorchTitan","short":"TorchTitan","category":"LLM Pretraining","stars":6090,"opened":3966,"landed":2154,"stableReleases":2,"latestRelease":"v0.4.0","usesLabelMerged":false},{"id":"meta-pytorch/monarch","key":"monarch","label":"Monarch","short":"Monarch","category":"Single Controller","stars":1093,"opened":3128,"landed":2384,"stableReleases":8,"latestRelease":"v0.8.1","usesLabelMerged":true},{"id":"pytorch/tensordict","key":"tensordict","label":"TensorDict","short":"TensorDict","category":"Tensor Containers","stars":1049,"opened":1488,"landed":1372,"stableReleases":19,"latestRelease":"v0.15.7","usesLabelMerged":false},{"id":"pytorch/test-infra","key":"test-infra","label":"Test Infra","short":"Test Infra","category":"CI & HUD","stars":127,"opened":1696,"landed":1282,"stableReleases":0,"latestRelease":null,"usesLabelMerged":false},{"id":"pytorch/FBGEMM","key":"fbgemm","label":"FBGEMM","short":"FBGEMM","category":"GPU/CPU Kernels","stars":1608,"opened":1724,"landed":1253,"stableReleases":7,"latestRelease":"v1.10.0","usesLabelMerged":true},{"id":"pytorch/rl","key":"rl","label":"TorchRL","short":"TorchRL","category":"Reinforcement Learning","stars":3661,"opened":1325,"landed":1020,"stableReleases":10,"latestRelease":"v0.15.0","usesLabelMerged":false},{"id":"pytorch/ao","key":"ao","label":"torchao","short":"torchao","category":"Quantization & Sparsity","stars":3049,"opened":1391,"landed":735,"stableReleases":3,"latestRelease":"v0.18.0","usesLabelMerged":false}]}</script>
 <script id="embedded-contributors" type="application/json">null</script>
 <script>
 (function () {
@@ -1003,6 +1003,7 @@ a{color:inherit}
   var ARCH_EMOJI = {
     'Compiler Alchemist': '⚗️',
     'ABI Guardian': '🛡️',
+    'C++ Coresmith': '⚙️',
     'Edge Trailblazer': '📱',
     'Scale Architect': '🏛️',
     'Precision Sculptor': '💎',
@@ -1032,7 +1033,8 @@ a{color:inherit}
 
     var buckets = [
       { en: 'Compiler Alchemist', list: ['Compiler (Dynamo & Inductor)', 'Helion Kernel DSL'], label: 'Compiler, Dynamo, Inductor & Helion' },
-      { en: 'ABI Guardian', list: ['Stable ABI & Header-Only', 'C++ Core & Runtime'], label: 'Stable ABI & C++ Core' },
+      { en: 'ABI Guardian', list: ['Stable ABI & Header-Only'], label: 'Stable ABI & Header-Only' },
+      { en: 'C++ Coresmith', list: ['C++ Core & Runtime'], label: 'C++ Core & Runtime' },
       { en: 'Edge Trailblazer', list: ['ExecuTorch & Edge'], label: 'ExecuTorch & On-Device AI' },
       { en: 'Scale Architect', list: ['TorchTitan Training', 'Monarch Single Controller', 'Distributed & DTensor'], label: 'TorchTitan, Monarch & Distributed' },
       { en: 'Precision Sculptor', list: ['torchao & Quantization', 'Quantization & Low-Precision'], label: 'torchao & Quantization' },
@@ -1041,12 +1043,14 @@ a{color:inherit}
       { en: 'RL Pathfinder', list: ['TorchRL', 'TensorDict'], label: 'TorchRL & TensorDict' },
       { en: 'CI Sentinel', list: ['CI, Build & Test Infra'], label: 'CI, Build & Test Infra' }
     ];
+    var topCompName = comps.length ? comps[0][0] : '';
     for (var i = 0; i < buckets.length; i++) {
       var bk = buckets[i], cnt = sumIn(bk.list);
       if (cnt >= 3 && merged > 0) {
         var share = cnt / merged;
         if (share >= 0.22 || (cnt >= 14 && share >= 0.12)) {
-          add(share + Math.min(0.18, cnt / 140), {
+          var isPrimary = bk.list.indexOf(topCompName) >= 0;
+          add(share + Math.min(0.20, cnt / 140) + (isPrimary ? 0.25 : 0), {
             en: bk.en,
             why: 'landing ' + nf(cnt) + ' PRs in ' + bk.label
           });
@@ -1056,7 +1060,7 @@ a{color:inherit}
 
     if ((merged === 0 && rev >= 10) || (rev >= 60 && rev >= merged * 1.4)) {
       var ratio = rev / Math.max(1, merged);
-      add(merged === 0 ? 0.92 : Math.min(0.86, 0.50 + Math.min(0.36, (ratio - 1.2) * 0.08)), {
+      add(merged === 0 ? 0.92 : Math.min(0.84, 0.50 + Math.min(0.34, (ratio - 1.2) * 0.08)), {
         en: 'LGTM Legend',
         why: 'reviewing ' + nf(rev) + ' PRs across the PyTorch ecosystem'
       });
@@ -1064,7 +1068,7 @@ a{color:inherit}
 
     if (R.linesDeleted > R.linesAdded && (R.linesDeleted - R.linesAdded) >= 500) {
       var pruned = R.linesDeleted - R.linesAdded;
-      add(R.linesDeleted >= (R.linesAdded || 1) * 1.8 ? 0.88 : 0.68, {
+      add(R.linesDeleted >= (R.linesAdded || 1) * 1.8 ? 0.86 : 0.68, {
         en: 'Backspace Wizard',
         why: 'pruning ' + nf(pruned) + ' more lines than you added'
       });
@@ -1075,8 +1079,8 @@ a{color:inherit}
       var counts = touched.map(function (k) { return ((R.mergesByRepo && R.mergesByRepo[k]) || 0) + ((R.reviewsByRepo && R.reviewsByRepo[k]) || 0); });
       var tot = counts.reduce(function (a, b) { return a + b; }, 0);
       var nonMain = tot - counts[0];
-      if (tot > 0 && (nonMain / tot >= 0.08 || touched.length >= 4)) {
-        add(Math.min(0.84, 0.52 + (touched.length - 3) * 0.1 + Math.min(0.18, nonMain / tot * 0.5)), {
+      if (tot > 0 && nonMain / tot >= 0.12) {
+        add(Math.min(0.82, 0.52 + (touched.length - 3) * 0.1 + Math.min(0.18, nonMain / tot * 0.4)), {
           en: 'Ecosystem Voyager',
           why: 'building and reviewing across ' + touched.length + ' PyTorch repos'
         });
