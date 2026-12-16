@@ -1,8 +1,8 @@
-# 2026 PyTorch Wrapped
+# 2026 PyTorch Wrapped (Unofficial)
 
 > **Inspiration & Credit:** Heavily inspired by [**2026 vLLM Wrapped**](https://yearbook.vllm.ai/wrapped/) (`yearbook.vllm.ai/wrapped`)
 
-An interactive 2026 year-in-review web app covering **every contributor** (uncapped — **2,434 contributors**, **58,371 PRs opened**, **36,367 PRs landed**, **81 stable releases**) across ten high-velocity PyTorch ecosystem repositories:
+An unofficial community 2026 year-in-review web app (not affiliated with or endorsed by the PyTorch Foundation) covering **every contributor** (uncapped — **2,434 contributors**, **58,371 PRs opened**, **36,367 PRs landed**, **81 stable releases**) across ten high-velocity PyTorch ecosystem repositories:
 
 | Repository | Category | Landing Model |
 |---|---|---|
