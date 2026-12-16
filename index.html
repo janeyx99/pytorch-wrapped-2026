@@ -1247,7 +1247,7 @@ a{color:inherit}
       ];
       if (R.oldestFile) {
         var of = R.oldestFile;
-        ageLines.push(['facts', [['Oldest file you touched', of.repo + ': ' + shortPath(of.path), 'Born in ' + of.year + ' · file age ' + of.age + '/100']]]);
+        ageLines.push(['facts', [['Oldest file you touched', of.repo + ': ' + shortPath(of.path), 'Born in ' + of.year + ' · file age ' + of.age]]]);
       }
       ch.push({ scene: 'age', k: 'Contributor age', l: ageLines });
     }
@@ -1413,12 +1413,12 @@ a{color:inherit}
     var titles = earned.map(function (a) { return [a.en, ARCH_EMOJI[a.en] || '🔥']; });
     var totPeople = COMMUNITY.totalContributors || INDEX_LIST.length;
     var rankBadge = R.topPct != null
-      ? 'Top ' + R.topPct + '% of ' + nf(totPeople) + ' contributors' + (R.codeAge != null ? ' · Code age ' + R.codeAge + '/100' : '')
-      : (totPeople ? '1 of ' + nf(totPeople) + ' PyTorch builders' : '') + (R.codeAge != null ? ' · Code age ' + R.codeAge + '/100' : '');
+      ? 'Top ' + R.topPct + '% of ' + nf(totPeople) + ' contributors' + (R.codeAge != null ? ' · Code age ' + R.codeAge : '')
+      : (totPeople ? '1 of ' + nf(totPeople) + ' PyTorch builders' : '') + (R.codeAge != null ? ' · Code age ' + R.codeAge : '');
     var shareText = 'My 2026 #PyTorchWrapped: ' + titles.map(function (t) { return t[1] + ' ' + t[0]; }).join(' & ') +
       (R.topPct != null ? ' (Top ' + R.topPct + '%)' : '') +
       ' — ' + nf(R.merged || 0) + ' PRs landed' + (R.reviewed ? ', ' + nf(R.reviewed) + ' reviewed' : '') +
-      (R.codeAge != null ? ', contributor age ' + R.codeAge + '/100' : '') +
+      (R.codeAge != null ? ', contributor age ' + R.codeAge : '') +
       ' across ' + (touched.length || 1) + ' PyTorch ecosystem repo' + (touched.length === 1 ? '' : 's') + '!';
 
     var card = {
