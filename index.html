@@ -116,11 +116,11 @@ a{color:inherit}
 .eyebrow{margin:0;font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
 .cutoff{margin:0;font-size:14px;color:var(--soft)}
 
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 0;padding:18px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.stats div{padding:4px 24px 6px;border-left:1px solid var(--rule)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0 0;padding:18px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.stats div{padding:4px 20px 6px;border-left:1px solid var(--rule)}
 .stats div:first-child{padding-left:0;border-left:0}
-.stats dt{font-family:var(--serif);font-weight:400;font-size:66px;line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums;color:var(--ink)}
-.stats dd{margin:6px 0 0;font-size:18px;color:var(--soft)}
+.stats dt{font-family:var(--serif);font-weight:400;font-size:58px;line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums;color:var(--ink)}
+.stats dd{margin:6px 0 0;font-size:17px;color:var(--soft)}
 
 .repo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
 .repo-card{display:flex;flex-direction:column;gap:8px;padding:16px 18px;border-radius:6px;background:rgba(255,255,255,.55);border:1px solid var(--rule);transition:border-color .15s ease,transform .12s ease}
@@ -203,6 +203,12 @@ a{color:inherit}
 .rk-v{position:relative;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--gold-soft);white-space:nowrap}
 
 .facts{display:flex;flex-direction:column;gap:7px;margin:2px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 0}
+.kp{background:linear-gradient(145deg,rgba(46,22,36,.8),rgba(18,12,28,.66));backdrop-filter:blur(12px);border:1px solid rgba(245,184,65,.3);border-radius:16px;padding:13px 15px;display:flex;flex-direction:column;gap:3px;min-width:0;text-shadow:none}
+.kp b{font-family:var(--serif);font-weight:400;font-size:42px;line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums;color:var(--gold)}
+.kp.b b{color:#9CC4E8}
+.kp span{font-size:13px;font-weight:600;color:var(--cream);line-height:1.25}
+.kp small{font-size:11.5px;font-weight:500;color:rgba(255,246,234,.72);line-height:1.25}
 .fk{background:linear-gradient(135deg,rgba(42,22,36,.76),rgba(18,12,28,.64));backdrop-filter:blur(12px);border:1px solid rgba(245,184,65,.26);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;min-width:0;text-shadow:none}
 .fk-k{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .fk-v{font-size:14.5px;font-weight:600;line-height:1.32;color:var(--cream);overflow-wrap:anywhere}
@@ -289,6 +295,8 @@ a{color:inherit}
   .hero h1{font-size:64px}
   .lede{font-size:18px}
   .go{flex:1 1 100%;justify-content:center}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0}
+  .stats div:nth-child(odd){border-left:0;padding-left:0}
   .stats dt{font-size:42px}
   .stats dd{font-size:15px}
   .repo-grid{grid-template-columns:1fr}
@@ -340,7 +348,7 @@ a{color:inherit}
           </span>
           <span class="wr">Wrapped</span>
         </h1>
-        <p class="lede"><strong>Your year in the PyTorch forge.</strong> See what you shipped, what your reviews helped ship, and your ecosystem archetype.</p>
+        <p class="lede"><strong>Your year around the PyTorch bonfire.</strong> See what you shipped, what your reviews helped ship, and your ecosystem archetype.</p>
 
         <form class="ask" id="ask" novalidate>
           <div class="handle-picker">
@@ -370,13 +378,6 @@ a{color:inherit}
               </button>
             </div>
           </div>
-          <button type="button" class="tok-toggle" id="tokToggle">Live GitHub token (optional)</button>
-        </div>
-
-        <div class="tok-box" id="tokBox" hidden>
-          <input type="password" id="ghToken" placeholder="ghp_... (optional, for rate-limit-free live lookups)" autocomplete="off">
-          <button type="button" id="tokSave">Save</button>
-          <button type="button" id="tokClear">Clear</button>
         </div>
 
         <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -391,6 +392,7 @@ a{color:inherit}
       <dl class="stats">
         <div><dt id="opened-total">—</dt><dd>PRs opened in 2026</dd></div>
         <div><dt id="landed-total">—</dt><dd>PRs landed to main</dd></div>
+        <div><dt id="issues-closed-total">—</dt><dd>Issues closed in 2026<span id="issues-opened-sub" style="display:block;font-size:13.5px;color:var(--soft);margin-top:2px"></span></dd></div>
         <div><dt id="release-total">—</dt><dd>Stable releases</dd></div>
       </dl>
 
@@ -406,8 +408,6 @@ a{color:inherit}
         <strong>pytorch/pytorch</strong>, <strong>pytorch/executorch</strong>, <strong>pytorch/helion</strong>, <strong>pytorch/torchtitan</strong>,
         <strong>meta-pytorch/monarch</strong>, <strong>pytorch/tensordict</strong>, <strong>pytorch/test-infra</strong>, <strong>pytorch/FBGEMM</strong>,
         <strong>pytorch/rl</strong>, and <strong>pytorch/ao</strong>.
-        Because <code>pytorch/pytorch</code>, <code>meta-pytorch/monarch</code>, and <code>pytorch/FBGEMM</code> land changes via <code>pytorchbot</code> / Meta sync (closing PRs with the <code>Merged</code> label rather than GitHub's native merge button), landed counts combine <code>label:Merged</code> and <code>is:merged</code> deduplicated by PR number.
-        Reviews count distinct pull requests authored by someone else where you submitted a non-pending GitHub review in 2026 (including open, closed, and landed PRs); self-reviews and known bots are excluded.
       </p>
     </section>
   </main>
@@ -460,7 +460,7 @@ a{color:inherit}
   </div>
 </div>
 
-<script id="embedded-community" type="application/json">{"year":2026,"through":"2026-12-16T00:00:00Z","opened":58371,"landed":36367,"releases":81,"totalContributors":2434,"repos":[{"id":"pytorch/pytorch","key":"pytorch","label":"PyTorch","short":"Core","category":"Core Framework","stars":106045,"opened":30061,"landed":15936,"stableReleases":8,"latestRelease":"v2.15.0","usesLabelMerged":true},{"id":"pytorch/executorch","key":"executorch","label":"ExecuTorch","short":"ExecuTorch","category":"On-Device & Edge","stars":5229,"opened":9509,"landed":7148,"stableReleases":8,"latestRelease":"v1.6.0","usesLabelMerged":false},{"id":"pytorch/helion","key":"helion","label":"Helion","short":"Helion","category":"Kernel DSL","stars":1018,"opened":4083,"landed":3083,"stableReleases":16,"latestRelease":"v1.6.3","usesLabelMerged":false},{"id":"pytorch/torchtitan","key":"torchtitan","label":"TorchTitan","short":"TorchTitan","category":"LLM Pretraining","stars":6090,"opened":3966,"landed":2154,"stableReleases":2,"latestRelease":"v0.4.0","usesLabelMerged":false},{"id":"meta-pytorch/monarch","key":"monarch","label":"Monarch","short":"Monarch","category":"Single Controller","stars":1093,"opened":3128,"landed":2384,"stableReleases":8,"latestRelease":"v0.8.1","usesLabelMerged":true},{"id":"pytorch/tensordict","key":"tensordict","label":"TensorDict","short":"TensorDict","category":"Tensor Containers","stars":1049,"opened":1488,"landed":1372,"stableReleases":19,"latestRelease":"v0.15.7","usesLabelMerged":false},{"id":"pytorch/test-infra","key":"test-infra","label":"Test Infra","short":"Test Infra","category":"CI & HUD","stars":127,"opened":1696,"landed":1282,"stableReleases":0,"latestRelease":null,"usesLabelMerged":false},{"id":"pytorch/FBGEMM","key":"fbgemm","label":"FBGEMM","short":"FBGEMM","category":"GPU/CPU Kernels","stars":1608,"opened":1724,"landed":1253,"stableReleases":7,"latestRelease":"v1.10.0","usesLabelMerged":true},{"id":"pytorch/rl","key":"rl","label":"TorchRL","short":"TorchRL","category":"Reinforcement Learning","stars":3661,"opened":1325,"landed":1020,"stableReleases":10,"latestRelease":"v0.15.0","usesLabelMerged":false},{"id":"pytorch/ao","key":"ao","label":"torchao","short":"torchao","category":"Quantization & Sparsity","stars":3049,"opened":1391,"landed":735,"stableReleases":3,"latestRelease":"v0.18.0","usesLabelMerged":false}]}</script>
+<script id="embedded-community" type="application/json">{"year":2026,"through":"2026-12-16T00:00:00Z","opened":58371,"landed":36367,"issuesOpened":11429,"issuesClosed":12333,"releases":81,"totalContributors":5801,"repos":[{"id":"pytorch/pytorch","key":"pytorch","label":"PyTorch","short":"Core","category":"Core Framework","stars":106050,"opened":30061,"landed":15936,"issuesOpened":8089,"issuesClosed":9237,"stableReleases":8,"latestRelease":"v2.15.0","usesLabelMerged":true},{"id":"pytorch/executorch","key":"executorch","label":"ExecuTorch","short":"ExecuTorch","category":"On-Device & Edge","stars":5229,"opened":9509,"landed":7148,"issuesOpened":722,"issuesClosed":610,"stableReleases":8,"latestRelease":"v1.6.0","usesLabelMerged":false},{"id":"pytorch/helion","key":"helion","label":"Helion","short":"Helion","category":"Kernel DSL","stars":1018,"opened":4083,"landed":3083,"issuesOpened":98,"issuesClosed":61,"stableReleases":16,"latestRelease":"v1.6.3","usesLabelMerged":false},{"id":"pytorch/torchtitan","key":"torchtitan","label":"TorchTitan","short":"TorchTitan","category":"LLM Pretraining","stars":6090,"opened":3966,"landed":2154,"issuesOpened":394,"issuesClosed":434,"stableReleases":2,"latestRelease":"v0.4.0","usesLabelMerged":false},{"id":"meta-pytorch/monarch","key":"monarch","label":"Monarch","short":"Monarch","category":"Single Controller","stars":1093,"opened":3128,"landed":2384,"issuesOpened":211,"issuesClosed":198,"stableReleases":8,"latestRelease":"v0.8.1","usesLabelMerged":true},{"id":"pytorch/tensordict","key":"tensordict","label":"TensorDict","short":"TensorDict","category":"Tensor Containers","stars":1049,"opened":1488,"landed":1372,"issuesOpened":928,"issuesClosed":762,"stableReleases":19,"latestRelease":"v0.15.7","usesLabelMerged":false},{"id":"pytorch/test-infra","key":"test-infra","label":"Test Infra","short":"Test Infra","category":"CI & HUD","stars":127,"opened":1696,"landed":1282,"issuesOpened":446,"issuesClosed":292,"stableReleases":0,"latestRelease":null,"usesLabelMerged":false},{"id":"pytorch/FBGEMM","key":"fbgemm","label":"FBGEMM","short":"FBGEMM","category":"GPU/CPU Kernels","stars":1608,"opened":1724,"landed":1253,"issuesOpened":27,"issuesClosed":17,"stableReleases":7,"latestRelease":"v1.10.0","usesLabelMerged":true},{"id":"pytorch/rl","key":"rl","label":"TorchRL","short":"TorchRL","category":"Reinforcement Learning","stars":3661,"opened":1325,"landed":1020,"issuesOpened":241,"issuesClosed":192,"stableReleases":10,"latestRelease":"v0.15.0","usesLabelMerged":false},{"id":"pytorch/ao","key":"ao","label":"torchao","short":"torchao","category":"Quantization & Sparsity","stars":3049,"opened":1391,"landed":735,"issuesOpened":273,"issuesClosed":530,"stableReleases":3,"latestRelease":"v0.18.0","usesLabelMerged":false}]}</script>
 <script id="embedded-contributors" type="application/json">null</script>
 <script>
 (function () {
@@ -554,6 +554,7 @@ a{color:inherit}
     var W = 405, H = 720, dpr = 1;
     var scene = 'arrival', fmt = 'portrait', running = false, raf = 0, last = 0, time = 0;
     var monthsData = [0,0,0,0,0,0,0,0,0,0,0,0];
+    var ageScore = 35;
     var reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function mul32(a) {
@@ -571,21 +572,31 @@ a{color:inherit}
       stars.push({ x: rng(), y: rng(), r: 0.7 + rng() * 1.9, ph: rng() * TAU, sp: 0.6 + rng() * 1.5, warm: rng() > 0.35 });
     }
     var embers = [];
-    for (var j = 0; j < 42; j++) {
-      embers.push({ x: rng(), y: rng(), vx: (rng() - 0.5) * 0.018, vy: -0.02 - rng() * 0.045, r: 1.2 + rng() * 2.8, ph: rng() * TAU, gold: rng() > 0.45 });
+    for (var j = 0; j < 44; j++) {
+      embers.push({ x: rng(), y: rng(), vx: (rng() - 0.45) * 0.022, vy: -0.025 - rng() * 0.05, r: 1.1 + rng() * 2.6, ph: rng() * TAU, gold: rng() > 0.42 });
+    }
+    var LEAF_COLS = ['#EE4C2C', '#E07A2F', '#F5B841', '#C84B31', '#D9933B', '#A8442A'];
+    var leaves = [];
+    for (var lf = 0; lf < 22; lf++) {
+      leaves.push({
+        x: rng(), y: rng(),
+        vx: 0.012 + rng() * 0.022, vy: 0.014 + rng() * 0.024,
+        sz: 6 + rng() * 9, rot: rng() * TAU, vr: (rng() - 0.5) * 1.4,
+        ph: rng() * TAU, col: LEAF_COLS[lf % LEAF_COLS.length], alpha: 0.42 + rng() * 0.36
+      });
     }
     var confetti = [];
     function burstConfetti() {
       confetti = [];
-      var cols = ['#EE4C2C', '#FF6D4A', '#F5B841', '#FFF6EA', '#9CC4E8', '#6EE7A0'];
-      for (var k = 0; k < 68; k++) {
+      var cols = ['#EE4C2C', '#FF7A3D', '#F5B841', '#E07A2F', '#FFF6EA', '#C84B31'];
+      for (var k = 0; k < 64; k++) {
         var ang = Math.random() * TAU;
-        var spd = 0.08 + Math.random() * 0.28;
+        var spd = 0.07 + Math.random() * 0.25;
         confetti.push({
-          x: 0.5, y: 0.42,
-          vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.12,
-          rot: Math.random() * TAU, vr: (Math.random() - 0.5) * 6,
-          sz: 4 + Math.random() * 6, col: cols[k % cols.length], life: 1
+          x: 0.5, y: 0.40,
+          vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.14,
+          rot: Math.random() * TAU, vr: (Math.random() - 0.5) * 5,
+          sz: 6 + Math.random() * 7, col: cols[k % cols.length], life: 1
         });
       }
     }
@@ -597,24 +608,22 @@ a{color:inherit}
       var c = document.createElement('canvas');
       c.width = Math.max(2, w); c.height = Math.max(2, h);
       var g = c.getContext('2d');
-      var gr = g.createRadialGradient(w * 0.72, h * 0.32, w * 0.04, w * 0.55, h * 0.42, Math.max(w, h) * 0.92);
+      var gr = g.createRadialGradient(w * 0.65, h * 0.42, w * 0.03, w * 0.55, h * 0.46, Math.max(w, h) * 0.95);
       if (mood === 'dawn') {
-        gr.addColorStop(0, '#4A1F24'); gr.addColorStop(0.45, '#221226'); gr.addColorStop(1, '#0B0812');
+        gr.addColorStop(0, '#49221A'); gr.addColorStop(0.46, '#22131B'); gr.addColorStop(1, '#0C0910');
       } else if (mood === 'cool') {
-        gr.addColorStop(0, '#1D2B4A'); gr.addColorStop(0.48, '#13162D'); gr.addColorStop(1, '#090814');
+        gr.addColorStop(0, '#1B2D3D'); gr.addColorStop(0.48, '#131926'); gr.addColorStop(1, '#090A12');
       } else if (mood === 'gold') {
-        gr.addColorStop(0, '#4D2B19'); gr.addColorStop(0.46, '#231320'); gr.addColorStop(1, '#0B0812');
-      } else if (mood === 'sage') {
-        gr.addColorStop(0, '#183834'); gr.addColorStop(0.5, '#131928'); gr.addColorStop(1, '#090813');
+        gr.addColorStop(0, '#4F2D17'); gr.addColorStop(0.46, '#24141A'); gr.addColorStop(1, '#0C0910');
       } else {
-        gr.addColorStop(0, '#3C1822'); gr.addColorStop(0.48, '#1A1124'); gr.addColorStop(1, '#0A0712');
+        gr.addColorStop(0, '#3D1D1A'); gr.addColorStop(0.48, '#1B111C'); gr.addColorStop(1, '#0B0810');
       }
       g.fillStyle = gr;
       g.fillRect(0, 0, w, h);
 
-      // Painted gouache brushstroke dabs in background
+      // Soft painterly twilight sky brushstrokes
       var br = mul32(mood.charCodeAt(0) * 997 + w);
-      for (var i = 0; i < 120; i++) {
+      for (var i = 0; i < 110; i++) {
         var bx = br() * w, by = br() * h;
         var bw = (0.08 + br() * 0.22) * Math.min(w, h);
         var bh = bw * (0.18 + br() * 0.22);
@@ -634,58 +643,242 @@ a{color:inherit}
 
     function moodFor(sc) {
       if (sc === 'reviewed' || sc === 'issues' || sc === 'hardware') return 'cool';
-      if (sc === 'name' || sc === 'thanks' || sc === 'neighbors') return 'gold';
+      if (sc === 'name' || sc === 'thanks' || sc === 'neighbors' || sc === 'age') return 'gold';
       if (sc === 'weather' || sc === 'planted' || sc === 'thread') return 'dawn';
-      return 'forge';
+      return 'bonfire';
     }
 
-    function drawFlameOrb(g, cx, cy, R, t) {
-      // Soft ambient ember halo
-      var halo = g.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 2.1);
-      halo.addColorStop(0, 'rgba(238,76,44,0.44)');
-      halo.addColorStop(0.45, 'rgba(245,184,65,0.16)');
+    function drawLeaf(g, x, y, sz, rot, col, al) {
+      g.save();
+      g.globalAlpha = al;
+      g.translate(x, y);
+      g.rotate(rot);
+      g.fillStyle = col;
+      g.beginPath();
+      g.moveTo(-sz, 0);
+      g.bezierCurveTo(-sz * 0.35, -sz * 0.72, sz * 0.45, -sz * 0.58, sz, 0);
+      g.bezierCurveTo(sz * 0.45, sz * 0.58, -sz * 0.35, sz * 0.72, -sz, 0);
+      g.closePath();
+      g.fill();
+      g.strokeStyle = 'rgba(255,246,224,0.34)';
+      g.lineWidth = Math.max(0.7, sz * 0.08);
+      g.beginPath();
+      g.moveTo(-sz * 1.15, 0);
+      g.lineTo(sz * 0.78, 0);
+      g.stroke();
+      g.restore();
+    }
+
+    function drawCornerFoliage(g, w, h, t) {
+      // Subtle autumn twig & leaves tucked in top-right / top-left corners
+      var sway = Math.sin(t * 0.6) * 0.04;
+      g.save();
+      g.translate(w, 0);
+      g.rotate(sway);
+      g.strokeStyle = 'rgba(92,54,42,0.55)';
+      g.lineWidth = 2.2;
+      g.beginPath();
+      g.moveTo(8, 22);
+      g.quadraticCurveTo(-48, 42, -104, 86);
+      g.stroke();
+      drawLeaf(g, -34, 46, 13, 2.5, '#D95B2B', 0.62);
+      drawLeaf(g, -64, 54, 15, 3.3, '#E89B38', 0.58);
+      drawLeaf(g, -82, 78, 12, 2.1, '#EE4C2C', 0.56);
+      drawLeaf(g, -106, 86, 11, 2.8, '#F5B841', 0.55);
+      g.restore();
+    }
+
+    function drawTreeline(g, w, h, baseY) {
+      // Soft dark pine/woodland horizon behind the clearing
+      g.save();
+      g.fillStyle = 'rgba(12,8,16,0.68)';
+      g.beginPath();
+      g.moveTo(0, h);
+      g.lineTo(0, baseY);
+      var count = Math.max(10, Math.round(w / 46));
+      for (var i = 0; i <= count; i++) {
+        var tx = (i / count) * w;
+        var treeH = 18 + ((i * 37) % 28);
+        var halfW = (w / count) * 0.62;
+        g.lineTo(tx - halfW * 0.5, baseY + 6);
+        g.lineTo(tx, baseY - treeH);
+        g.lineTo(tx + halfW * 0.5, baseY + 6);
+      }
+      g.lineTo(w, h);
+      g.closePath();
+      g.fill();
+      g.restore();
+    }
+
+    function drawFlameTongue(g, bx, by, wid, hgt, sway, col, al) {
+      g.save();
+      g.globalAlpha = al;
+      g.fillStyle = col;
+      g.beginPath();
+      g.moveTo(bx, by);
+      g.bezierCurveTo(bx - wid, by - hgt * 0.16, bx - wid * 0.68, by - hgt * 0.68, bx + sway, by - hgt);
+      g.bezierCurveTo(bx + wid * 0.68, by - hgt * 0.68, bx + wid, by - hgt * 0.16, bx, by);
+      g.closePath();
+      g.fill();
+      g.restore();
+    }
+
+    function drawBonfire(g, cx, cy, R, t, w, h) {
+      var groundY = cy + R * 0.52;
+
+      // Grounded curved woodland clearing hill so the bonfire sits firmly on earth
+      if (w && h) {
+        g.save();
+        var hill = g.createLinearGradient(0, groundY - R * 0.25, 0, h);
+        hill.addColorStop(0, '#1D1218');
+        hill.addColorStop(0.35, '#130C12');
+        hill.addColorStop(1, '#0A070D');
+        g.fillStyle = hill;
+        g.beginPath();
+        g.moveTo(0, h);
+        g.lineTo(0, groundY + R * 0.26);
+        g.quadraticCurveTo(cx, groundY - R * 0.22, w, groundY + R * 0.24);
+        g.lineTo(w, h);
+        g.closePath();
+        g.fill();
+        g.restore();
+      }
+
+      // Warm radial firelight illuminating the clearing and sky
+      var halo = g.createRadialGradient(cx, cy - R * 0.08, R * 0.08, cx, cy, R * 2.45);
+      halo.addColorStop(0, 'rgba(255,190,92,0.52)');
+      halo.addColorStop(0.32, 'rgba(238,76,44,0.34)');
+      halo.addColorStop(0.68, 'rgba(180,54,32,0.12)');
       halo.addColorStop(1, 'rgba(238,76,44,0)');
       g.fillStyle = halo;
-      g.beginPath(); g.arc(cx, cy, R * 2.1, 0, TAU); g.fill();
+      g.beginPath(); g.arc(cx, cy, R * 2.45, 0, TAU); g.fill();
 
-      // Painted planet / forge core
-      var core = g.createRadialGradient(cx - R * 0.28, cy - R * 0.28, R * 0.08, cx, cy, R);
-      core.addColorStop(0, '#FFD480');
-      core.addColorStop(0.38, '#F26430');
-      core.addColorStop(0.78, '#9A2520');
-      core.addColorStop(1, '#2B1020');
-      g.fillStyle = core;
-      g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fill();
+      // Ground glow ellipse & stone campfire ring
+      var floor = g.createRadialGradient(cx, groundY, R * 0.06, cx, groundY, R * 1.45);
+      floor.addColorStop(0, 'rgba(255,130,52,0.56)');
+      floor.addColorStop(0.45, 'rgba(196,58,28,0.26)');
+      floor.addColorStop(1, 'rgba(20,10,16,0)');
+      g.fillStyle = floor;
+      g.beginPath(); g.ellipse(cx, groundY + R * 0.04, R * 1.45, R * 0.36, 0, 0, TAU); g.fill();
 
-      // Painted atmospheric brushstroke arcs over orb
-      g.save();
-      g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.clip();
-      for (var b = 0; b < 5; b++) {
-        var yy = cy - R * 0.65 + b * R * 0.34 + Math.sin(t * 0.5 + b) * R * 0.04;
-        g.strokeStyle = b % 2 === 0 ? 'rgba(255,232,186,0.16)' : 'rgba(238,76,44,0.22)';
-        g.lineWidth = R * 0.16;
-        g.lineCap = 'round';
-        g.beginPath();
-        g.moveTo(cx - R * 1.1, yy + R * 0.12);
-        g.quadraticCurveTo(cx, yy - R * 0.18, cx + R * 1.1, yy + R * 0.06);
-        g.stroke();
+      var stones = [[-0.86, 0.08, 0.16], [-0.56, 0.20, 0.18], [-0.18, 0.26, 0.17], [0.22, 0.25, 0.18], [0.60, 0.19, 0.17], [0.88, 0.07, 0.15]];
+      for (var si = 0; si < stones.length; si++) {
+        var sx = cx + stones[si][0] * R, sy = groundY + stones[si][1] * R, sr = stones[si][2] * R;
+        g.fillStyle = '#2B2027';
+        g.beginPath(); g.ellipse(sx, sy, sr, sr * 0.62, 0, 0, TAU); g.fill();
+        g.strokeStyle = 'rgba(245,168,90,0.28)';
+        g.lineWidth = Math.max(1, R * 0.014);
+        g.beginPath(); g.arc(sx, sy - sr * 0.1, sr * 0.72, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
       }
-      g.restore();
 
-      // Golden orbital ring
+      // Scattered fallen leaves resting in the firelight around the stones
+      var rest = [[-1.14, 0.18, 0.25, '#D95B2B'], [-0.78, 0.34, -0.4, '#F5B841'], [0.84, 0.32, 0.6, '#EE4C2C'], [1.18, 0.14, -0.3, '#E07A2F'], [-0.30, 0.42, 0.9, '#C84B31'], [0.38, 0.40, -0.8, '#E8A838']];
+      for (var rl = 0; rl < rest.length; rl++) {
+        drawLeaf(g, cx + rest[rl][0] * R, groundY + rest[rl][1] * R, Math.max(5, R * 0.12), rest[rl][2], rest[rl][3], 0.68);
+      }
+
+      // Crossed campfire logs
+      function drawLog(ang, ox, oy) {
+        g.save();
+        g.translate(cx + ox * R, groundY + oy * R);
+        g.rotate(ang);
+        var lw = R * 1.18, lh = R * 0.17;
+        var lg = g.createLinearGradient(0, -lh, 0, lh);
+        lg.addColorStop(0, '#6B3D2E');
+        lg.addColorStop(0.45, '#3E221D');
+        lg.addColorStop(1, '#1E1012');
+        g.fillStyle = lg;
+        g.beginPath();
+        g.roundRect(-lw * 0.5, -lh * 0.5, lw, lh, lh * 0.45);
+        g.fill();
+        g.strokeStyle = 'rgba(255,152,72,0.42)';
+        g.lineWidth = Math.max(1.2, R * 0.018);
+        g.beginPath();
+        g.moveTo(-lw * 0.36, -lh * 0.45);
+        g.lineTo(lw * 0.36, -lh * 0.45);
+        g.stroke();
+        g.restore();
+      }
+      drawLog(0.24, -0.04, -0.02);
+      drawLog(-0.24, 0.04, -0.02);
+      drawLog(0.05, 0, 0.06);
+
+      // Glowing coals tucked between logs
+      for (var co = -3; co <= 3; co++) {
+        var pulse = 0.65 + 0.35 * Math.sin(t * 3.1 + co * 1.3);
+        g.fillStyle = co % 2 === 0 ? 'rgba(255,180,70,' + pulse.toFixed(2) + ')' : 'rgba(238,76,44,' + pulse.toFixed(2) + ')';
+        g.beginPath();
+        g.arc(cx + co * R * 0.13, groundY - R * 0.02 + (co % 2) * R * 0.03, R * (0.045 + (Math.abs(co) < 2 ? 0.02 : 0)), 0, TAU);
+        g.fill();
+      }
+
+      // Layered dancing painted bonfire flames
+      var flBase = groundY - R * 0.04;
+      var s1 = Math.sin(t * 2.4) * R * 0.08;
+      var s2 = Math.cos(t * 3.1 + 1.1) * R * 0.07;
+      var s3 = Math.sin(t * 3.8 + 2.2) * R * 0.05;
+      var hPulse = 1 + Math.sin(t * 2.9) * 0.045;
+
+      drawFlameTongue(g, cx - R * 0.24, flBase, R * 0.34, R * 0.96 * hPulse, -R * 0.12 + s2, '#D93B1D', 0.86);
+      drawFlameTongue(g, cx + R * 0.24, flBase, R * 0.34, R * 0.90 * hPulse, R * 0.14 - s2, '#E64824', 0.86);
+      drawFlameTongue(g, cx, flBase + R * 0.02, R * 0.56, R * 1.46 * hPulse, s1, '#EE4C2C', 0.94);
+      drawFlameTongue(g, cx - R * 0.04, flBase, R * 0.40, R * 1.16 * hPulse, s2 * 0.85, '#FF8238', 0.92);
+      drawFlameTongue(g, cx + R * 0.02, flBase - R * 0.01, R * 0.26, R * 0.84 * hPulse, s3, '#F5B841', 0.95);
+      drawFlameTongue(g, cx, flBase - R * 0.02, R * 0.14, R * 0.46 * hPulse, s3 * 0.5, '#FFF5D6', 0.95);
+    }
+
+    function drawTorch(g, cx, cy, R, t, tilt) {
       g.save();
       g.translate(cx, cy);
-      g.rotate(-0.28 + Math.sin(t * 0.35) * 0.03);
-      g.strokeStyle = 'rgba(245,184,65,0.42)';
-      g.lineWidth = Math.max(1.5, R * 0.022);
+      if (tilt) g.rotate(tilt);
+
+      var halo = g.createRadialGradient(0, -R * 0.35, R * 0.06, 0, -R * 0.35, R * 2.2);
+      halo.addColorStop(0, 'rgba(255,196,102,0.50)');
+      halo.addColorStop(0.36, 'rgba(238,76,44,0.28)');
+      halo.addColorStop(1, 'rgba(238,76,44,0)');
+      g.fillStyle = halo;
+      g.beginPath(); g.arc(0, -R * 0.35, R * 2.2, 0, TAU); g.fill();
+
+      var hGrad = g.createLinearGradient(-R * 0.2, 0, R * 0.2, 0);
+      hGrad.addColorStop(0, '#3C211B');
+      hGrad.addColorStop(0.45, '#7A4632');
+      hGrad.addColorStop(1, '#261414');
+      g.fillStyle = hGrad;
       g.beginPath();
-      g.ellipse(0, 0, R * 1.48, R * 0.36, 0, 0, TAU);
+      g.moveTo(-R * 0.18, R * 0.06);
+      g.lineTo(R * 0.18, R * 0.06);
+      g.lineTo(R * 0.09, R * 1.48);
+      g.lineTo(-R * 0.09, R * 1.48);
+      g.closePath();
+      g.fill();
+
+      g.fillStyle = '#4B373B';
+      g.strokeStyle = 'rgba(245,184,65,0.48)';
+      g.lineWidth = Math.max(1.2, R * 0.02);
+      g.beginPath();
+      g.moveTo(-R * 0.36, -R * 0.12);
+      g.lineTo(R * 0.36, -R * 0.12);
+      g.lineTo(R * 0.22, R * 0.16);
+      g.lineTo(-R * 0.22, R * 0.16);
+      g.closePath();
+      g.fill();
       g.stroke();
-      // Orbiting spark dot
-      var oa = t * 0.65;
-      var ox = Math.cos(oa) * R * 1.48, oy = Math.sin(oa) * R * 0.36;
-      g.fillStyle = '#FFE4A3';
-      g.beginPath(); g.arc(ox, oy, Math.max(3, R * 0.055), 0, TAU); g.fill();
+
+      g.fillStyle = '#C98A3C';
+      g.beginPath();
+      g.roundRect(-R * 0.24, R * 0.12, R * 0.48, R * 0.09, R * 0.04);
+      g.fill();
+
+      var flY = -R * 0.10;
+      var s1 = Math.sin(t * 2.5) * R * 0.07;
+      var s2 = Math.cos(t * 3.3 + 0.8) * R * 0.06;
+      var hp = 1 + Math.sin(t * 3.0) * 0.045;
+      drawFlameTongue(g, -R * 0.16, flY, R * 0.24, R * 0.72 * hp, -R * 0.08 + s2, '#D93B1D', 0.86);
+      drawFlameTongue(g, R * 0.16, flY, R * 0.24, R * 0.68 * hp, R * 0.09 - s2, '#E64824', 0.86);
+      drawFlameTongue(g, 0, flY + R * 0.02, R * 0.42, R * 1.18 * hp, s1, '#EE4C2C', 0.95);
+      drawFlameTongue(g, -R * 0.02, flY, R * 0.28, R * 0.88 * hp, s2 * 0.8, '#FF8238', 0.94);
+      drawFlameTongue(g, 0, flY - R * 0.01, R * 0.18, R * 0.60 * hp, s1 * 0.5, '#F5B841', 0.96);
+      drawFlameTongue(g, 0, flY - R * 0.02, R * 0.09, R * 0.30 * hp, s2 * 0.3, '#FFF7DB', 0.96);
       g.restore();
     }
 
@@ -700,7 +893,7 @@ a{color:inherit}
       var topIdx = 0;
       for (var i = 0; i < vals.length; i++) if (vals[i] > vals[topIdx]) topIdx = i;
 
-      // Horizon glow
+      // Horizon firelight glow
       var hg = g.createRadialGradient((x0 + x1) / 2, baseY, 10, (x0 + x1) / 2, baseY, (x1 - x0) * 0.65);
       hg.addColorStop(0, 'rgba(238,76,44,0.28)');
       hg.addColorStop(1, 'rgba(238,76,44,0)');
@@ -722,13 +915,18 @@ a{color:inherit}
         var sway = Math.sin(t * 1.1 + m * 0.7) * 3 * frac;
 
         if (stemH > 0) {
-          g.strokeStyle = isTop ? '#F5B841' : 'rgba(255,138,106,0.78)';
+          g.strokeStyle = isTop ? '#F5B841' : 'rgba(232,140,84,0.78)';
           g.lineWidth = isTop ? 3.2 : 2.1;
           g.lineCap = 'round';
           g.beginPath();
           g.moveTo(cx, baseY);
           g.quadraticCurveTo(cx + sway * 0.5, baseY - stemH * 0.5, cx + sway, baseY - stemH);
           g.stroke();
+
+          // Tiny autumn leaf on each taller stem
+          if (stemH > 32) {
+            drawLeaf(g, cx + sway * 0.55 + (m % 2 ? 7 : -7), baseY - stemH * 0.52, 5.5, m % 2 ? -0.5 : 3.6, isTop ? '#F5B841' : '#E07A2F', 0.85);
+          }
 
           // Glowing ember bloom at tip
           var br = isTop ? 10 : 4.5 + frac * 4.5;
@@ -757,28 +955,110 @@ a{color:inherit}
     }
 
     function drawTwinStars(g, w, h, t) {
+      // One cream wax candle leaning over so its flame lights a second upright candle!
       var isLand = fmt === 'landscape';
-      var ax = isLand ? w * 0.62 : w * 0.30, ay = isLand ? h * 0.42 : h * 0.27;
-      var bx = isLand ? w * 0.86 : w * 0.72, by = isLand ? h * 0.54 : h * 0.33;
-      var mx = (ax + bx) / 2, my = Math.min(ay, by) - Math.min(w, h) * 0.14;
+      var cx = isLand ? w * 0.74 : w * 0.52;
+      var baseY = isLand ? h * 0.76 : h * 0.44;
+      var u = Math.min(w, h) * (isLand ? 0.0029 : 0.0025);
+      var cW = 30 * u, cH = 122 * u;
 
-      // Painted golden bridge arc
-      for (var i = 0; i <= 24; i++) {
-        var u = i / 24, v = 1 - u;
-        var px = v * v * ax + 2 * v * u * mx + u * u * bx;
-        var py = v * v * ay + 2 * v * u * my + u * u * by;
-        var pulse = 0.35 + 0.55 * Math.sin(t * 2.2 - i * 0.35);
-        g.fillStyle = 'rgba(245,184,65,' + (0.28 + 0.38 * Math.max(0, pulse)) + ')';
-        g.beginPath(); g.arc(px, py, 2.2, 0, TAU); g.fill();
+      // Upright right candle top-center wick position
+      var rx = cx + 26 * u;
+      var rTopY = baseY - cH;
+
+      // Tilted left candle positioned by its top tip so its wick kisses the right wick!
+      var lean = 0.52 + Math.sin(t * 0.8) * 0.025; // ~30 deg right
+      var lTipX = rx - 14 * u;
+      var lTipY = rTopY + 4 * u;
+      var lBaseX = lTipX - Math.sin(lean) * (cH * 1.05);
+      var lBaseY = lTipY + Math.cos(lean) * (cH * 1.05);
+
+      var meetX = (lTipX + rx) * 0.5;
+      var meetY = rTopY - 16 * u;
+
+      // Radiant warm golden glow around the kissing flames
+      var halo = g.createRadialGradient(meetX, meetY, 4 * u, meetX, meetY, 138 * u);
+      halo.addColorStop(0, 'rgba(255,244,198,0.78)');
+      halo.addColorStop(0.28, 'rgba(245,184,65,0.42)');
+      halo.addColorStop(0.62, 'rgba(238,76,44,0.16)');
+      halo.addColorStop(1, 'rgba(238,76,44,0)');
+      g.fillStyle = halo;
+      g.beginPath(); g.arc(meetX, meetY, 138 * u, 0, TAU); g.fill();
+
+      function drawWaxCandle(bx, by, hh, tilt, withHolder) {
+        g.save();
+        g.translate(bx, by);
+        g.rotate(tilt);
+
+        if (withHolder) {
+          // Small warm antique brass candle saucer
+          g.fillStyle = '#8C5B2B';
+          g.beginPath();
+          g.ellipse(0, 4 * u, cW * 1.15, 7 * u, 0, 0, TAU);
+          g.fill();
+          g.strokeStyle = 'rgba(245,204,118,0.55)';
+          g.lineWidth = Math.max(1, 1.5 * u);
+          g.stroke();
+        }
+
+        // Cream wax cylinder
+        var wg = g.createLinearGradient(-cW * 0.5, 0, cW * 0.5, 0);
+        wg.addColorStop(0, '#C7AE8B');
+        wg.addColorStop(0.32, '#FFF7E6');
+        wg.addColorStop(0.72, '#F0DFC2');
+        wg.addColorStop(1, '#A48763');
+        g.fillStyle = wg;
+        g.beginPath();
+        g.roundRect(-cW * 0.5, -hh, cW, hh, 6 * u);
+        g.fill();
+
+        // Concave warm top rim + wax drips
+        g.fillStyle = '#F7E7C8';
+        g.beginPath();
+        g.ellipse(0, -hh + 2 * u, cW * 0.48, 4.5 * u, 0, 0, TAU);
+        g.fill();
+        g.fillStyle = '#FFF7E6';
+        g.beginPath();
+        g.ellipse(-cW * 0.24, -hh + 14 * u, 4.2 * u, 11 * u, 0, 0, TAU);
+        g.ellipse(cW * 0.22, -hh + 9 * u, 3.6 * u, 7.5 * u, 0, 0, TAU);
+        g.fill();
+
+        // Dark cotton wick
+        g.strokeStyle = '#2A1815';
+        g.lineWidth = Math.max(1.6, 2.2 * u);
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(0, -hh);
+        g.lineTo(0, -hh - 11 * u);
+        g.stroke();
+        g.restore();
       }
-      [[ax, ay, '#EE4C2C', 28], [bx, by, '#F5B841', 34]].forEach(function (pt) {
-        var gr = g.createRadialGradient(pt[0], pt[1], 2, pt[0], pt[1], pt[3] * 1.9);
-        gr.addColorStop(0, '#FFF8E7');
-        gr.addColorStop(0.3, pt[2]);
-        gr.addColorStop(1, 'rgba(238,76,44,0)');
-        g.fillStyle = gr;
-        g.beginPath(); g.arc(pt[0], pt[1], pt[3] * 1.9, 0, TAU); g.fill();
-      });
+
+      // Draw both candles cleanly
+      drawWaxCandle(lBaseX, lBaseY, cH * 1.05, lean, false);
+      drawWaxCandle(rx, baseY, cH, 0, false);
+
+      // Two vivid teardrop flames touching as the left candle lights the right one
+      var sw = Math.sin(t * 3.0) * 4 * u;
+      var hp = 1 + Math.sin(t * 2.6) * 0.05;
+      // Left candle flame reaching toward the right wick
+      drawFlameTongue(g, lTipX + 4 * u, lTipY - 4 * u, 16 * u, 48 * u * hp, 8 * u + sw, '#EE4C2C', 0.94);
+      drawFlameTongue(g, lTipX + 4 * u, lTipY - 5 * u, 10 * u, 33 * u * hp, 5 * u + sw * 0.7, '#F5B841', 0.97);
+      drawFlameTongue(g, lTipX + 4 * u, lTipY - 6 * u, 5 * u, 18 * u * hp, 3 * u + sw * 0.4, '#FFF8E0', 0.98);
+      // Right candle flame catching fire!
+      drawFlameTongue(g, rx, rTopY - 8 * u, 15 * u, 46 * u * hp, -5 * u - sw * 0.6, '#EE4C2C', 0.94);
+      drawFlameTongue(g, rx, rTopY - 9 * u, 9.5 * u, 31 * u * hp, -3 * u - sw * 0.4, '#F5B841', 0.97);
+      drawFlameTongue(g, rx, rTopY - 10 * u, 4.5 * u, 16 * u * hp, -1 * u, '#FFF8E0', 0.98);
+
+      // Sparkles radiating from the newly lit flame
+      for (var sp = 0; sp < 9; sp++) {
+        var ang = -Math.PI * 0.92 + (sp / 8) * Math.PI * 0.84;
+        var dist = (38 + ((sp * 17) % 26) + Math.sin(t * 2.4 + sp) * 6) * u;
+        g.fillStyle = sp % 2 === 0 ? 'rgba(255,240,185,0.9)' : 'rgba(255,140,72,0.8)';
+        g.beginPath();
+        g.arc(meetX + Math.cos(ang) * dist, meetY + Math.sin(ang) * dist, 2.2 * u, 0, TAU);
+        g.fill();
+      }
     }
 
     function drawComet(g, w, h, t) {
@@ -805,47 +1085,170 @@ a{color:inherit}
     }
 
     function drawAgeRings(g, w, h, t) {
+      // Soft atmospheric antique hourglass tucked cleanly behind the Contributor Age copy
       var isLand = fmt === 'landscape';
-      var cx = isLand ? w * 0.74 : w * 0.5;
-      var cy = isLand ? h * 0.48 : h * 0.28;
-      var maxR = Math.min(w, h) * (isLand ? 0.34 : 0.24);
-      var glow = g.createRadialGradient(cx, cy, 4, cx, cy, maxR * 1.4);
-      glow.addColorStop(0, 'rgba(245,184,65,0.34)');
-      glow.addColorStop(0.55, 'rgba(238,76,44,0.14)');
-      glow.addColorStop(1, 'rgba(238,76,44,0)');
+      var cx = isLand ? w * 0.76 : w * 0.50;
+      var cy = isLand ? h * 0.48 : h * 0.21;
+      var H = Math.min(w, h) * (isLand ? 0.50 : 0.30);
+      var halfH = H * 0.5;
+      var Wb = H * 0.38; // bulb half-width
+      var capW = Wb * 1.24;
+      var capH = Math.max(6, H * 0.068);
+      var waistW = Math.max(3, Wb * 0.11);
+      var frac = Math.max(0.08, Math.min(0.92, (ageScore || 0) / 100));
+
+      g.save();
+      g.globalAlpha = isLand ? 0.78 : 0.60;
+
+      // Soft twilight amber halo behind hourglass
+      var glow = g.createRadialGradient(cx, cy, 4, cx, cy, H * 0.95);
+      glow.addColorStop(0, 'rgba(218,165,108,0.30)');
+      glow.addColorStop(0.5, 'rgba(148,92,82,0.14)');
+      glow.addColorStop(1, 'rgba(148,92,82,0)');
       g.fillStyle = glow;
-      g.beginPath(); g.arc(cx, cy, maxR * 1.4, 0, TAU); g.fill();
-      for (var i = 1; i <= 8; i++) {
-        var r = (maxR * i) / 8;
-        var wob = Math.sin(t * 0.7 + i * 0.9) * 2.5;
-        g.strokeStyle = i % 2 === 0 ? 'rgba(245,184,65,' + (0.48 - i * 0.045) + ')' : 'rgba(238,76,44,' + (0.45 - i * 0.04) + ')';
-        g.lineWidth = i === 1 ? 2.4 : 1.5;
+      g.beginPath(); g.arc(cx, cy, H * 0.95, 0, TAU); g.fill();
+
+      function glassPath() {
+        var topY = cy - halfH + capH;
+        var botY = cy + halfH - capH;
         g.beginPath();
-        g.arc(cx, cy, r + wob, 0, TAU);
+        g.moveTo(cx - Wb * 0.92, topY);
+        g.lineTo(cx + Wb * 0.92, topY);
+        g.bezierCurveTo(cx + Wb * 0.96, topY + (cy - topY) * 0.58, cx + waistW, cy - (cy - topY) * 0.14, cx + waistW, cy);
+        g.bezierCurveTo(cx + waistW, cy + (botY - cy) * 0.14, cx + Wb * 0.96, botY - (botY - cy) * 0.58, cx + Wb * 0.92, botY);
+        g.lineTo(cx - Wb * 0.92, botY);
+        g.bezierCurveTo(cx - Wb * 0.96, botY - (botY - cy) * 0.58, cx - waistW, cy + (botY - cy) * 0.14, cx - waistW, cy);
+        g.bezierCurveTo(cx - waistW, cy - (cy - topY) * 0.14, cx - Wb * 0.96, topY + (cy - topY) * 0.58, cx - Wb * 0.92, topY);
+        g.closePath();
+      }
+
+      // Translucent smoked glass fill
+      glassPath();
+      g.fillStyle = 'rgba(214,226,248,0.07)';
+      g.fill();
+
+      // Clipped muted champagne/amber sand inside top & bottom bulbs (no clash with foreground gold type)
+      g.save();
+      glassPath();
+      g.clip();
+      var topY = cy - halfH + capH;
+      var botY = cy + halfH - capH;
+      var bulbH = cy - topY;
+
+      var topFillH = bulbH * (1 - frac) * 0.88;
+      var topSandY = cy - topFillH;
+      var sg1 = g.createLinearGradient(cx, topSandY, cx, cy);
+      sg1.addColorStop(0, '#D9C2A0');
+      sg1.addColorStop(0.65, '#B88D66');
+      sg1.addColorStop(1, '#8E5A44');
+      g.fillStyle = sg1;
+      g.beginPath();
+      g.moveTo(cx - Wb * 1.1, topSandY);
+      g.quadraticCurveTo(cx, topSandY + Math.min(10, topFillH * 0.35), cx + Wb * 1.1, topSandY);
+      g.lineTo(cx + Wb * 1.1, cy + 2);
+      g.lineTo(cx - Wb * 1.1, cy + 2);
+      g.closePath();
+      g.fill();
+
+      var botFillH = bulbH * frac * 0.90;
+      var botApexY = botY - botFillH;
+      var sg2 = g.createLinearGradient(cx, botApexY, cx, botY);
+      sg2.addColorStop(0, '#E6D0B0');
+      sg2.addColorStop(0.5, '#BA8E68');
+      sg2.addColorStop(1, '#7D4B3B');
+      g.fillStyle = sg2;
+      g.beginPath();
+      g.moveTo(cx - Wb * 1.1, botY + 2);
+      g.lineTo(cx - Wb * 1.1, botY - botFillH * 0.52);
+      g.quadraticCurveTo(cx, botApexY - Math.min(12, bulbH * 0.14), cx + Wb * 1.1, botY - botFillH * 0.52);
+      g.lineTo(cx + Wb * 1.1, botY + 2);
+      g.closePath();
+      g.fill();
+
+      for (var gr = 0; gr < 10; gr++) {
+        var prog = (t * 0.65 + gr / 10) % 1;
+        var gy = cy + prog * Math.max(8, botApexY - cy + 2);
+        var gx = cx + Math.sin(t * 5 + gr * 2.1) * (0.9 + prog * 1.4);
+        g.fillStyle = gr % 2 === 0 ? '#F2E2C4' : '#D9B684';
+        g.beginPath(); g.arc(gx, gy, Math.max(1.0, waistW * (gr % 3 === 0 ? 0.30 : 0.22)), 0, TAU); g.fill();
+      }
+      g.restore();
+
+      // Subtle glass rim & specular highlight
+      glassPath();
+      g.strokeStyle = 'rgba(218,228,248,0.36)';
+      g.lineWidth = Math.max(1.2, H * 0.008);
+      g.stroke();
+
+      g.strokeStyle = 'rgba(255,255,255,0.26)';
+      g.lineWidth = Math.max(1.4, H * 0.01);
+      g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(cx - Wb * 0.64, topY + bulbH * 0.18);
+      g.quadraticCurveTo(cx - Wb * 0.72, topY + bulbH * 0.46, cx - Wb * 0.36, topY + bulbH * 0.72);
+      g.stroke();
+      g.beginPath();
+      g.moveTo(cx - Wb * 0.46, botY - bulbH * 0.56);
+      g.quadraticCurveTo(cx - Wb * 0.74, botY - bulbH * 0.32, cx - Wb * 0.64, botY - bulbH * 0.12);
+      g.stroke();
+
+      // Smoked bronze side pillars & caps
+      var pGrad = g.createLinearGradient(cx - capW, cy, cx + capW, cy);
+      pGrad.addColorStop(0, '#5A3E2A');
+      pGrad.addColorStop(0.5, '#A8845B');
+      pGrad.addColorStop(1, '#442C1F');
+      g.strokeStyle = pGrad;
+      g.lineWidth = Math.max(2, H * 0.015);
+      [-capW * 0.86, capW * 0.86].forEach(function (px) {
+        g.beginPath();
+        g.moveTo(cx + px, cy - halfH + capH * 0.7);
+        g.lineTo(cx + px, cy + halfH - capH * 0.7);
+        g.stroke();
+      });
+
+      function drawCap(y) {
+        var cg = g.createLinearGradient(cx - capW, y, cx + capW, y);
+        cg.addColorStop(0, '#4E3424');
+        cg.addColorStop(0.32, '#9E7B54');
+        cg.addColorStop(0.55, '#C4A074');
+        cg.addColorStop(0.78, '#7A593B');
+        cg.addColorStop(1, '#3D271C');
+        g.fillStyle = cg;
+        g.beginPath();
+        g.roundRect(cx - capW, y, capW * 2, capH, capH * 0.42);
+        g.fill();
+        g.strokeStyle = 'rgba(235,218,192,0.24)';
+        g.lineWidth = 1;
         g.stroke();
       }
-      g.fillStyle = '#FFE4A3';
-      g.beginPath(); g.arc(cx, cy, 5, 0, TAU); g.fill();
+      drawCap(cy - halfH);
+      drawCap(cy + halfH - capH);
+      g.restore();
     }
 
     function render(g, w, h, t, sc) {
       var mood = moodFor(sc);
       g.drawImage(getBg(w, h, mood), 0, 0, w, h);
 
-      // Twinkling starfield
+      // Twinkling autumn night starfield (upper sky)
       for (var i = 0; i < stars.length; i++) {
         var st = stars[i];
-        var al = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * st.sp + st.ph));
-        g.fillStyle = st.warm ? 'rgba(255,235,195,' + al.toFixed(3) + ')' : 'rgba(195,215,255,' + al.toFixed(3) + ')';
-        g.beginPath(); g.arc(st.x * w, st.y * h, st.r, 0, TAU); g.fill();
+        var al = 0.22 + 0.52 * (0.5 + 0.5 * Math.sin(t * st.sp + st.ph));
+        g.fillStyle = st.warm ? 'rgba(255,235,195,' + al.toFixed(3) + ')' : 'rgba(205,222,255,' + al.toFixed(3) + ')';
+        g.beginPath(); g.arc(st.x * w, st.y * h * 0.72, st.r, 0, TAU); g.fill();
       }
 
-      // Scene hero illustration
       var isLand = fmt === 'landscape';
       var isSq = fmt === 'square';
-      var ox = isLand ? w * 0.74 : (sc === 'hero' ? w * 0.79 : w * 0.5);
-      var oy = isLand ? h * 0.48 : (sc === 'hero' ? h * 0.46 : (isSq ? h * 0.30 : h * 0.28));
-      var orad = Math.min(w, h) * (isLand ? 0.23 : (sc === 'hero' ? 0.26 : 0.19));
+      var useBonfire = sc === 'hero' || isLand || sc === 'thanks';
+      var ox = isLand ? w * 0.76 : (sc === 'hero' ? w * 0.80 : w * 0.5);
+      var oy = isLand ? h * 0.71 : (sc === 'hero' ? h * 0.73 : (sc === 'thanks' ? h * 0.40 : (isSq ? h * 0.30 : h * 0.28)));
+      var orad = Math.min(w, h) * (isLand ? 0.22 : (sc === 'hero' ? 0.23 : (sc === 'thanks' ? 0.18 : 0.16)));
+
+      if (sc !== 'card') {
+        var treeBase = useBonfire ? (oy + orad * 0.36) : (isLand ? h * 0.78 : h * 0.52);
+        drawTreeline(g, w, h, treeBase);
+      }
 
       if (sc === 'weather') {
         drawGarden(g, w, h, t);
@@ -856,31 +1259,35 @@ a{color:inherit}
       } else if (sc === 'hours') {
         drawComet(g, w, h, t);
       } else if (sc === 'card') {
-        // Subtle glowing forge ember orb tucked in upper-right corner
-        drawFlameOrb(g, w * 0.88, h * 0.14, Math.min(w, h) * 0.14, t);
+        // Subtle painted wooden PyTorch torch tucked cleanly in upper-right corner
+        drawTorch(g, w * 0.89, h * 0.17, Math.min(w, h) * 0.085, t, -0.18);
       } else if (sc === 'reviewed' || sc === 'issues') {
-        // Floating warm lanterns
-        for (var l = 0; l < 12; l++) {
-          var lx = (isLand ? 0.54 : 0.14) * w + ((l * 79) % 100) / 100 * (isLand ? 0.38 : 0.72) * w;
-          var ly = ((0.12 + ((l * 47) % 55) / 100) - (t * 0.015 % 0.12)) * h;
-          var lr = 10 + (l % 4) * 5;
-          var lg = g.createRadialGradient(lx, ly, 1, lx, ly, lr * 2.2);
+        // Floating warm autumn fireflies & paper lanterns above the trees
+        for (var l = 0; l < 14; l++) {
+          var lx = (isLand ? 0.54 : 0.14) * w + ((l * 79) % 100) / 100 * (isLand ? 0.38 : 0.72) * w + Math.sin(t * 0.9 + l) * 8;
+          var ly = ((0.10 + ((l * 47) % 44) / 100) - (t * 0.014 % 0.12)) * h;
+          var lr = 8 + (l % 4) * 4.5;
+          var lg = g.createRadialGradient(lx, ly, 1, lx, ly, lr * 2.3);
           lg.addColorStop(0, '#FFF5D6');
-          lg.addColorStop(0.4, l % 2 ? 'rgba(245,184,65,0.55)' : 'rgba(136,192,255,0.45)');
+          lg.addColorStop(0.4, l % 2 ? 'rgba(245,184,65,0.62)' : 'rgba(238,118,64,0.48)');
           lg.addColorStop(1, 'rgba(0,0,0,0)');
           g.fillStyle = lg;
-          g.beginPath(); g.arc(lx, ly, lr * 2.2, 0, TAU); g.fill();
+          g.beginPath(); g.arc(lx, ly, lr * 2.3, 0, TAU); g.fill();
         }
       } else {
-        drawFlameOrb(g, ox, oy, orad, t);
+        // Hero, landscape, and Thank You finale: grounded stone-ring bonfire on a raised woodland hill; other portrait/square slides: painted wooden PyTorch torch!
+        if (useBonfire) {
+          drawBonfire(g, ox, oy, orad, t, w, h);
+        } else {
+          drawTorch(g, ox, oy, orad, t, 0);
+        }
         if (sc === 'name' || sc === 'thanks') {
-          // Extra golden rays
           g.save();
-          g.translate(ox, oy);
-          g.rotate(t * 0.08);
+          g.translate(ox, useBonfire ? oy : oy - orad * 0.35);
+          g.rotate(t * 0.06);
           for (var r = 0; r < 12; r++) {
             g.rotate(TAU / 12);
-            g.fillStyle = 'rgba(245,184,65,0.06)';
+            g.fillStyle = 'rgba(245,184,65,0.055)';
             g.beginPath();
             g.moveTo(0, 0);
             g.lineTo(-orad * 0.12, -orad * 2.4);
@@ -892,28 +1299,32 @@ a{color:inherit}
         }
       }
 
-      // Rising ember sparks
+      // Corner autumn branch & drifting autumn leaves
+      if (sc !== 'card') drawCornerFoliage(g, w, h, t);
+      var leafLimit = sc === 'card' ? 8 : leaves.length;
+      for (var lf = 0; lf < leafLimit; lf++) {
+        var L = leaves[lf];
+        var lx2 = ((L.x + L.vx * t + Math.sin(t * 0.9 + L.ph) * 0.03) % 1 + 1) % 1;
+        var ly2 = ((L.y + L.vy * t) % 1 + 1) % 1;
+        drawLeaf(g, lx2 * w, ly2 * h, L.sz, L.rot + L.vr * t, L.col, sc === 'card' ? L.alpha * 0.45 : L.alpha);
+      }
+
+      // Rising bonfire sparks
       for (var e = 0; e < embers.length; e++) {
         var em = embers[e];
-        var ex = ((em.x + em.vx * t) % 1 + 1) % 1;
+        var ex = ((em.x + em.vx * t + Math.sin(t * 1.3 + em.ph) * 0.012) % 1 + 1) % 1;
         var ey = ((em.y + em.vy * t) % 1 + 1) % 1;
-        var ea = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 2.2 + em.ph));
+        var ea = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 2.4 + em.ph));
         g.fillStyle = em.gold ? 'rgba(245,184,65,' + ea.toFixed(3) + ')' : 'rgba(238,76,44,' + ea.toFixed(3) + ')';
         g.beginPath(); g.arc(ex * w, ey * h, em.r, 0, TAU); g.fill();
       }
 
-      // Confetti burst on thanks
+      // Celebratory autumn leaves burst on thanks
       if (sc === 'thanks' && confetti.length) {
         for (var k = 0; k < confetti.length; k++) {
           var cf = confetti[k];
           if (cf.life <= 0) continue;
-          g.save();
-          g.globalAlpha = Math.max(0, cf.life);
-          g.translate(cf.x * w, cf.y * h);
-          g.rotate(cf.rot);
-          g.fillStyle = cf.col;
-          g.fillRect(-cf.sz / 2, -cf.sz * 0.3, cf.sz, cf.sz * 0.6);
-          g.restore();
+          drawLeaf(g, cf.x * w, cf.y * h, cf.sz, cf.rot, cf.col, Math.max(0, cf.life));
         }
       }
 
@@ -930,10 +1341,10 @@ a{color:inherit}
           scrim.addColorStop(0, 'rgba(9,7,15,0.62)');
           scrim.addColorStop(1, 'rgba(9,7,15,0.84)');
         } else {
-          scrim = g.createLinearGradient(0, h * 0.30, 0, h);
+          scrim = g.createLinearGradient(0, h * 0.42, 0, h);
           scrim.addColorStop(0, 'rgba(9,7,15,0)');
-          scrim.addColorStop(0.35, 'rgba(9,7,15,0.58)');
-          scrim.addColorStop(1, 'rgba(9,7,15,0.90)');
+          scrim.addColorStop(0.32, 'rgba(9,7,15,0.62)');
+          scrim.addColorStop(1, 'rgba(9,7,15,0.92)');
         }
         g.fillStyle = scrim;
         g.fillRect(0, 0, w, h);
@@ -971,10 +1382,11 @@ a{color:inherit}
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         render(ctx, W, H, time, scene);
       },
-      setScene: function (sc, newFmt, months) {
+      setScene: function (sc, newFmt, months, age) {
         scene = sc;
         if (newFmt) fmt = newFmt;
         if (months) monthsData = months;
+        if (age != null) ageScore = age;
         if (sc === 'thanks') burstConfetti();
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         render(ctx, W, H, time, scene);
@@ -989,12 +1401,13 @@ a{color:inherit}
         running = false;
         if (raf) cancelAnimationFrame(raf);
       },
-      renderTo: function (g, w, h, sc, f, months) {
-        var oldFmt = fmt, oldM = monthsData;
+      renderTo: function (g, w, h, sc, f, months, age) {
+        var oldFmt = fmt, oldM = monthsData, oldA = ageScore;
         fmt = f || fmt;
         if (months) monthsData = months;
+        if (age != null) ageScore = age;
         render(g, w, h, time, sc || scene);
-        fmt = oldFmt; monthsData = oldM;
+        fmt = oldFmt; monthsData = oldM; ageScore = oldA;
       }
     };
   }
@@ -1014,6 +1427,9 @@ a{color:inherit}
     'RL Pathfinder': '🧭',
     'CI Sentinel': '🛰️',
     'LGTM Legend': '⚖️',
+    'Issue Wrangler': '🧹',
+    'Community Helper': '🤝',
+    'Issue Spotter': '🔍',
     'Backspace Wizard': '✂️',
     'Ecosystem Voyager': '🚀',
     'First Spark': '✨',
@@ -1068,6 +1484,19 @@ a{color:inherit}
       });
     }
 
+    var issH = R.issuesHelped || 0, issHC = R.issuesHelpedClosed || 0, issRes = R.issuesResolved || 0;
+    if (issH >= 150 || (issH >= 40 && issH >= merged * 0.8) || issRes >= 20) {
+      var iwScore = issH >= 400 ? 0.88 : issH >= 150 ? 0.78 : Math.min(0.76, 0.55 + (issH / 400) * 0.2);
+      add(iwScore, {
+        en: 'Issue Wrangler',
+        why: issHC >= 25
+          ? 'helping triage ' + nf(issH) + ' GitHub issues (' + nf(issHC) + ' closed in 2026)'
+          : issH >= 40
+          ? 'stepping in to help on ' + nf(issH) + ' GitHub issues in 2026'
+          : 'resolving ' + nf(issRes) + ' GitHub issues with landed PRs'
+      });
+    }
+
     if (R.linesDeleted > R.linesAdded && (R.linesDeleted - R.linesAdded) >= 500) {
       var pruned = R.linesDeleted - R.linesAdded;
       add(R.linesDeleted >= (R.linesAdded || 1) * 1.8 ? 0.86 : 0.68, {
@@ -1090,10 +1519,18 @@ a{color:inherit}
     }
 
     cands.sort(function (a, b) { return b.score - a.score; });
+    if (merged === 0 && rev === 0) {
+      if ((R.issuesHelped || 0) > 0) {
+        add(0.3, { en: 'Community Helper', fallback: true, why: 'helping along ' + nf(R.issuesHelped) + ' GitHub issue' + (R.issuesHelped === 1 ? '' : 's') + ' in 2026' });
+      }
+      if ((R.issuesFiled || 0) > 0) {
+        add(0.25, { en: 'Issue Spotter', fallback: true, why: 'filing ' + nf(R.issuesFiled) + ' GitHub issue' + (R.issuesFiled === 1 ? '' : 's') + ' to improve PyTorch in 2026' });
+      }
+    }
     if (R.firstY === WIN_YEAR) {
       add(0.2, { en: 'First Spark', fallback: true, why: 'landing your first PyTorch ecosystem PR in 2026' });
     }
-    add(0.1, { en: 'Torchbearer', fallback: true, why: busy > 1 ? 'shipping across ' + busy + ' months of 2026' : 'keeping the PyTorch flame burning in 2026' });
+    add(0.1, { en: 'Torchbearer', fallback: true, why: busy > 1 ? 'shipping across ' + busy + ' months of 2026' : 'keeping the PyTorch bonfire burning in 2026' });
     return cands;
   }
 
@@ -1101,6 +1538,7 @@ a{color:inherit}
     var set = new Set();
     Object.keys(R.mergesByRepo || {}).forEach(function (k) { if (R.mergesByRepo[k] > 0 && REPO_MAP[k]) set.add(k); });
     Object.keys(R.reviewsByRepo || {}).forEach(function (k) { if (R.reviewsByRepo[k] > 0 && REPO_MAP[k]) set.add(k); });
+    (R.issueRepos || []).forEach(function (k) { if (REPO_MAP[k]) set.add(k); });
     return Array.from(set).sort(function (a, b) {
       var ta = ((R.mergesByRepo && R.mergesByRepo[a]) || 0) + ((R.reviewsByRepo && R.reviewsByRepo[a]) || 0);
       var tb = ((R.mergesByRepo && R.mergesByRepo[b]) || 0) + ((R.reviewsByRepo && R.reviewsByRepo[b]) || 0);
@@ -1242,9 +1680,8 @@ a{color:inherit}
         ? 'Most of the code you touched belongs to PyTorch’s current generation of repos.'
         : 'You built right at the bleeding edge — brand-new files and next-gen repos.';
       var ageLines = [
-        ['hand', 'Your contributor age · 0 (today) to 100 (2016 origin)'],
         ['num', String(age)],
-        ['h', '*' + ageEra + '* — based on the birth dates of every file you touched in 2026.'],
+        ['h', '*' + ageEra + '* — average age of the files you touched in 2026.'],
         ['p', ageBlurb]
       ];
       if (R.oldestFile) {
@@ -1294,38 +1731,57 @@ a{color:inherit}
       });
     }
 
-    // 10. Reviews & Issues
+    // 10. Reviews
     var HB = R.helpedBuddy || null;
-    if ((R.reviewed || 0) > 0 || (R.issuesHelped || 0) > 0) {
-      if (R.reviewed > 0) {
-        var rFacts = [];
-        if (R.medianReviewSec > 0) {
-          rFacts.push(['Review turnaround', 'Median ' + span(R.medianReviewSec) + (R.fastestReviewSec > 0 ? ', fastest in ' + span(R.fastestReviewSec) : ''), '']);
-        }
-        if ((R.issuesHelped || 0) > 0) {
-          rFacts.push(['GitHub issues', nf(R.issuesHelped) + ' discussions joined in 2026', '']);
-        }
-        var revBody = HB
-          ? 'Most often *@' + HB.login + '* (' + nf(HB.prCount) + ' PR' + (HB.prCount === 1 ? '' : 's') + ')' + (R.authorsHelped > 1 ? ', across ' + nf(R.authorsHelped) + ' distinct authors.' : '.')
-          : 'Helping keep PyTorch PRs moving all year.';
-        var rLines = [
-          ['hand', 'You reviewed'],
-          ['num', nf(R.reviewed)],
-          ['h', R.reviewed === 1 ? 'pull request by someone else.' : 'pull requests by others.'],
-          ['p', revBody]
-        ];
-        if (rFacts.length) rLines.push(['facts', rFacts]);
-        ch.push({ scene: 'reviewed', k: 'What you reviewed', l: rLines });
-      } else {
-        ch.push({
-          scene: 'issues',
-          k: 'Community care',
-          l: [
-            ['num', nf(R.issuesHelped)],
-            ['h', R.issuesHelped === 1 ? 'GitHub issue where you stepped in to help.' : 'GitHub issues where you stepped in to help.']
-          ]
-        });
+    if ((R.reviewed || 0) > 0) {
+      var rFacts = [];
+      if (R.medianReviewSec > 0) {
+        rFacts.push(['Review turnaround', 'Median ' + span(R.medianReviewSec) + (R.fastestReviewSec > 0 ? ', fastest in ' + span(R.fastestReviewSec) : ''), '']);
       }
+      var revBody = HB
+        ? 'Most often *@' + HB.login + '* (' + nf(HB.prCount) + ' PR' + (HB.prCount === 1 ? '' : 's') + ')' + (R.authorsHelped > 1 ? ', across ' + nf(R.authorsHelped) + ' distinct authors.' : '.')
+        : 'Helping keep PyTorch PRs moving all year.';
+      var rLines = [
+        ['hand', 'You reviewed'],
+        ['num', nf(R.reviewed)],
+        ['h', R.reviewed === 1 ? 'pull request by someone else.' : 'pull requests by others.'],
+        ['p', revBody]
+      ];
+      if (rFacts.length) rLines.push(['facts', rFacts]);
+      ch.push({ scene: 'reviewed', k: 'What you reviewed', l: rLines });
+    }
+
+    // 10b. What you unblocked — equal visual weight for PR-resolved issues and issues helped along
+    var issHelped = R.issuesHelped || 0, issHelpedClosed = R.issuesHelpedClosed || 0, issResolved = R.issuesResolved || 0, issFiled = R.issuesFiled || 0;
+    if (issHelped >= 3 || issResolved >= 1 || issFiled >= 3) {
+      var iLines = [];
+      var iFacts = [];
+      if (issResolved >= 1 && issHelped >= 1) {
+        iLines.push(['h', 'You kept the *PyTorch backlog* moving in 2026.']);
+        iLines.push(['kpis', [
+          [nf(issResolved), 'Resolved by your PRs', 'Linked via Fixes / Closes', ''],
+          [nf(issHelped), 'Issues helped along', issHelpedClosed > 0 ? nf(issHelpedClosed) + ' closed in 2026' : 'Comments on others’ issues', 'b']
+        ]]);
+        if (issFiled > 0) iFacts.push(['Issues filed', nf(issFiled) + ' issue' + (issFiled === 1 ? '' : 's') + ' opened in 2026', '']);
+      } else if (issResolved >= 1) {
+        iLines.push(['num', nf(issResolved)]);
+        iLines.push(['h', issResolved === 1 ? 'GitHub issue resolved by your PRs in 2026.' : 'GitHub issues resolved by your PRs in 2026.']);
+        if (issFiled > 0) iFacts.push(['Issues filed', nf(issFiled) + ' opened in 2026', '']);
+      } else if (issHelped >= 3) {
+        iLines.push(['num', nf(issHelped)]);
+        iLines.push(['h', 'GitHub issues you helped along in 2026.']);
+        if (issHelpedClosed > 0) iLines.push(['p', '*' + nf(issHelpedClosed) + '* of those issues closed in 2026.']);
+        if (issFiled > 0) iFacts.push(['Issues filed', nf(issFiled) + ' opened in 2026', '']);
+      } else {
+        iLines.push(['num', nf(issFiled)]);
+        iLines.push(['h', 'GitHub issues you filed across the ecosystem in 2026.']);
+      }
+      if (iFacts.length) iLines.push(['facts', iFacts]);
+      var iTopics = R.issueTopics || [];
+      if (iTopics.length) {
+        iLines.push(['chips', iTopics.slice(0, 4).map(function (t) { return t[0] + ' · ' + nf(t[1]); })]);
+      }
+      ch.push({ scene: 'issues', k: 'What you unblocked', l: iLines });
     }
 
     // 11. Review Buddy
@@ -1362,8 +1818,8 @@ a{color:inherit}
       scene: 'thanks',
       k: 'Thank you',
       l: [
-        ['h', 'PyTorch burns a little brighter than it did in January.'],
-        ['p', 'Part of that flame is yours. *Thank you*, ' + first + '. See you in 2027.']
+        ['h', 'The bonfire burns a little brighter than it did in January.'],
+        ['p', 'Part of that warmth is yours. *Thank you*, ' + first + '. See you in 2027.']
       ]
     });
 
@@ -1374,17 +1830,21 @@ a{color:inherit}
       if (B && B.login) { collabs.push([B.login, B.prCount]); seenC.add(B.login.toLowerCase()); }
       if (HB && HB.login && !seenC.has(HB.login.toLowerCase())) collabs.push([HB.login, HB.prCount]);
     }
+    var iTopicsCard = R.issueTopics || [];
     var leftList = topComps.length
       ? { title: 'Top areas', items: topComps.slice(0, 5).map(function (x) { return x[0]; }) }
+      : iTopicsCard.length
+      ? { title: 'Top issue topics', items: iTopicsCard.slice(0, 5).map(function (x) { return x[0]; }) }
       : { title: 'Top repos', items: touched.slice(0, 5).map(repoLabel) };
     var rightList = collabs.length
       ? { title: 'Top collaborators', items: collabs.map(function (x) { return '@' + x[0]; }) }
       : (workTypes.length ? { title: 'Work breakdown', items: workTypes.slice(0, 5).map(function (x) { return x[0]; }) } : null);
 
     var tiles;
+    var issTot = R.issuesTotal || ((R.issuesHelped || 0) + (R.issuesResolved || 0));
     if (R.merged > 0) {
-      var t3 = rel && rel.count
-        ? ['Stable releases', nf(rel.count), '']
+      var t3 = issTot > 0
+        ? ['Issues helped & resolved', nf(issTot), '']
         : ['Repos touched', nf(touched.length || 1), ''];
       var t4 = hasLoc
         ? ['Lines of code', ['+' + compactNum(R.linesAdded || 0), '−' + compactNum(R.linesDeleted || 0)], 'd']
@@ -1395,12 +1855,19 @@ a{color:inherit}
         t3,
         t4
       ];
-    } else {
+    } else if (R.reviewed > 0) {
       tiles = [
         ['PRs reviewed', nf(R.reviewed || 0), 'y'],
         ['Repos reviewed', nf(touched.length || 1), 'y'],
         ['Authors helped', nf(R.authorsHelped || 0), ''],
-        ['Issues joined', nf(R.issuesHelped || 0), '']
+        ['Issues helped & resolved', nf(issTot), '']
+      ];
+    } else {
+      tiles = [
+        ['Issues helped', nf(R.issuesHelped || 0), 'y'],
+        ['Issues filed', nf(R.issuesFiled || 0), 'y'],
+        ['Helped & closed', nf(R.issuesHelpedClosed || 0), ''],
+        ['Repos active', nf(touched.length || 1), '']
       ];
     }
 
@@ -1437,7 +1904,7 @@ a{color:inherit}
       shareText: shareText
     };
 
-    return { ch: ch, card: card, months: R.months || [0,0,0,0,0,0,0,0,0,0,0,0], login: R.login };
+    return { ch: ch, card: card, months: R.months || [0,0,0,0,0,0,0,0,0,0,0,0], codeAge: R.codeAge, login: R.login };
   }
 
   // =========================================================================
@@ -1623,7 +2090,7 @@ a{color:inherit}
     g.scale(scale, scale);
 
     var sc = state.onCard ? 'card' : story.ch[state.idx].scene;
-    engine.renderTo(g, cfg.w, cfg.h, sc, state.fmt, story.months);
+    engine.renderTo(g, cfg.w, cfg.h, sc, state.fmt, story.months, story.codeAge);
 
     // Header brand
     var pad = 28;
@@ -1797,6 +2264,25 @@ a{color:inherit}
             g.fillText(ar[1].slice(0, 56), pad + 12, sy + 38);
             sy += 54;
           });
+        } else if (kind === 'kpis') {
+          var kw = (maxW - 10) / 2;
+          row[1].slice(0, 2).forEach(function (kp, ki) {
+            var kx = pad + ki * (kw + 10);
+            g.fillStyle = 'rgba(34,18,32,0.82)';
+            g.beginPath(); g.roundRect(kx, sy, kw, 84, 12); g.fill();
+            g.fillStyle = kp[3] === 'b' ? '#9CC4E8' : '#F5B841';
+            g.font = '400 32px Georgia, serif';
+            g.fillText(String(kp[0]), kx + 12, sy + 36);
+            g.fillStyle = '#FFF6EA';
+            g.font = '600 12px -apple-system, BlinkMacSystemFont, sans-serif';
+            g.fillText(String(kp[1]).slice(0, 24), kx + 12, sy + 56);
+            if (kp[2]) {
+              g.fillStyle = 'rgba(255,246,234,0.72)';
+              g.font = '500 10.5px -apple-system, BlinkMacSystemFont, sans-serif';
+              g.fillText(String(kp[2]).slice(0, 28), kx + 12, sy + 73);
+            }
+          });
+          sy += 94;
         } else if (kind === 'facts') {
           row[1].forEach(function (fk) {
             g.fillStyle = 'rgba(34,18,32,0.82)';
@@ -2008,6 +2494,10 @@ a{color:inherit}
           var pct = Math.max(8, Math.round((it[1] / mx) * 100));
           return '<li class="rk"><span class="rk-bar" style="width:' + pct + '%"></span><span class="rk-i">' + (idx + 1) + '</span><span class="rk-n">' + esc(it[0]) + '</span><span class="rk-v">' + esc(it[2]) + '</span></li>';
         }).join('') + '</ol>';
+      } else if (kind === 'kpis') {
+        html += '<div class="kpis rise"' + style + '>' + row[1].map(function (kp) {
+          return '<div class="kp ' + (kp[3] || '') + '"><b>' + esc(kp[0]) + '</b><span>' + esc(kp[1]) + '</span>' + (kp[2] ? '<small>' + esc(kp[2]) + '</small>' : '') + '</div>';
+        }).join('') + '</div>';
       } else if (kind === 'facts') {
         html += '<div class="facts rise"' + style + '>' + row[1].map(function (fk) {
           return '<div class="fk"><span class="fk-k">' + esc(fk[0]) + '</span><span class="fk-v">' + esc(fk[1]) + '</span>' + (fk[2] ? '<span class="fk-s">' + esc(fk[2]) + '</span>' : '') + '</div>';
@@ -2027,7 +2517,7 @@ a{color:inherit}
 
     $('btnBack').onclick = prevSlide;
     $('btnNext').onclick = nextSlide;
-    stageEngine.setScene(slide.scene, st.fmt, currentStory.months);
+    stageEngine.setScene(slide.scene, st.fmt, currentStory.months, currentStory.codeAge);
   }
 
   function nextSlide() {
@@ -2125,7 +2615,7 @@ a{color:inherit}
       } else if (e && e.kind === 'empty') {
         say('No public 2026 PRs or reviews found for @' + (e.login || handle) + ' across these 10 PyTorch repos.', true);
       } else if (e && e.kind === 'rate') {
-        say('GitHub API rate limit reached for unauthenticated search. Click "Live GitHub token" above to paste a token, or choose one of the ' + nf(cnt) + ' preloaded 2026 contributors.', true);
+        say('GitHub API rate limit reached for unauthenticated lookup. Choose one of the ' + nf(cnt) + ' preloaded 2026 contributors above, or try again in a minute.', true);
       } else {
         say('No 2026 activity for @' + handle + ' in the ' + nf(cnt) + '-contributor snapshot (and live GitHub lookup is unavailable offline).', true);
       }
@@ -2140,6 +2630,12 @@ a{color:inherit}
   function initHome() {
     $('opened-total').textContent = nf(COMMUNITY.opened);
     $('landed-total').textContent = nf(COMMUNITY.landed);
+    if ($('issues-closed-total') && COMMUNITY.issuesClosed != null) {
+      $('issues-closed-total').textContent = nf(COMMUNITY.issuesClosed);
+    }
+    if ($('issues-opened-sub') && COMMUNITY.issuesOpened != null) {
+      $('issues-opened-sub').textContent = '(compared to ' + nf(COMMUNITY.issuesOpened) + ' opened)';
+    }
     $('release-total').textContent = nf(COMMUNITY.releases);
     var totC = COMMUNITY.totalContributors || INDEX_LIST.length;
     $('snapCountPill').textContent = nf(totC) + ' 2026 contributors · full uncapped snapshot';
@@ -2160,6 +2656,7 @@ a{color:inherit}
         '<div class="repo-nums">' +
           '<span><strong>' + nf(r.landed) + '</strong> landed</span>' +
           '<span>' + nf(r.opened) + ' opened</span>' +
+          (r.issuesClosed ? '<span>' + nf(r.issuesClosed) + ' issues closed</span>' : '') +
           '<span>★ ' + compactNum(r.stars) + '</span>' +
           relBadge +
         '</div>' +
@@ -2259,23 +2756,6 @@ a{color:inherit}
     document.querySelectorAll('[data-fmt]').forEach(function (btn) {
       btn.addEventListener('click', function () { setFormat(btn.getAttribute('data-fmt')); });
     });
-
-    // Optional token drawer
-    $('tokToggle').onclick = function () {
-      $('tokBox').hidden = !$('tokBox').hidden;
-      if (!$('tokBox').hidden) $('ghToken').value = getToken();
-    };
-    $('tokSave').onclick = function () {
-      try { sessionStorage.setItem('pt_wrapped_gh_token', $('ghToken').value.trim()); } catch (e) {}
-      $('tokBox').hidden = true;
-      say('GitHub token saved for this browser session.');
-    };
-    $('tokClear').onclick = function () {
-      try { sessionStorage.removeItem('pt_wrapped_gh_token'); } catch (e) {}
-      $('ghToken').value = '';
-      $('tokBox').hidden = true;
-      say('GitHub token cleared.');
-    };
 
     $('toHome').onclick = closeRecap;
     $('dl').onclick = doExport;
